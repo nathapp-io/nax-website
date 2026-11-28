@@ -4,47 +4,47 @@ const STEPS = [
     n: '01',
     name: 'Plan',
     optional: true,
-    desc: 'Generate prd.json from a spec file using an LLM. Stories are decomposed, sized, and sequenced automatically.',
+    desc: 'Turn a spec into prd.json with nax plan. Stories are sized and ordered, and oversized ones can be split with --decompose.',
   },
   {
     n: '02',
-    name: 'Acceptance setup',
-    desc: 'Generate acceptance tests and assert RED before implementation begins. No green tests allowed at this stage.',
+    name: 'Pre-flight',
+    desc: 'On by default. The advisor checks for stories that touch the same files and for contradictions between the spec and the acceptance criteria, before any code is written.',
   },
   {
     n: '03',
-    name: 'Route',
-    desc: 'Classify story complexity and select a model tier — fast, balanced, or powerful. Security-critical stories always escalate.',
+    name: 'Implement',
+    desc: 'One implementer session per story writes the tests and the code, runs them, and commits.',
   },
   {
     n: '04',
-    name: 'Execute',
-    desc: 'Run the agent session. Claude Code, Codex, Gemini CLI, or any ACP-compatible agent. Context and constitution are injected per story.',
+    name: 'Gates',
+    desc: 'Lint, typecheck and scoped tests run after every turn, then the full suite. Your commands decide pass or fail.',
   },
   {
     n: '05',
-    name: 'Verify',
-    desc: 'Run scoped tests. On failure, the rectification loop fires first — fixing before escalating to the next model tier.',
+    name: 'Story review',
+    desc: 'An LLM reviews the story diff against the spec and returns two verdicts: does it meet the spec, and is the code sound.',
   },
   {
     n: '06',
-    name: 'Review',
-    desc: 'Lint, typecheck, semantic review against ACs, and adversarial review for edge cases. Autofix runs before escalation.',
+    name: 'Fix rounds',
+    desc: 'Open findings go back to the implementer, up to 5 rounds by default. Minor findings are logged in the ledger for later instead of blocking.',
   },
   {
     n: '07',
-    name: 'Escalate & loop',
-    desc: 'On repeated failure, retry with a higher model tier. Repeat until all stories pass or cost / iteration limits are hit.',
+    name: 'Branch review',
+    desc: 'After the last story, one review of the whole branch, with up to 2 fix rounds, each re-reviewed. Judgment calls go to the advisor, which records its rulings instead of stopping the run.',
   },
   {
     n: '08',
-    name: 'Regression gate',
-    desc: 'Full test suite runs once after all stories complete. nax retries failed suites; a gate failure does not block the feature.',
+    name: 'Final gates',
+    desc: 'Repo-wide gates run again, with a repair pass if a fix turned one red.',
   },
   {
     n: '09',
-    name: 'Acceptance',
-    desc: 'Run the original acceptance tests against the finished feature. GREEN here means done.',
+    name: 'Publish',
+    desc: 'Push, open a draft PR, wait for CI, and promote it to ready once nothing deterministic keeps it a draft. nax never merges. That\'s your call.',
   },
 ];
 ---
@@ -53,10 +53,13 @@ const STEPS = [
   <div class="max-w-[900px] mx-auto">
     <!-- Header -->
     <div class="mb-12 reveal">
-      <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase mb-3">How it works</p>
+      <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase mb-3">How nax run works</p>
       <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-black">
         A loop with teeth.
       </h2>
+      <p class="text-[15px] text-[#999] mt-3 max-w-[480px] leading-relaxed">
+        Every step is bounded by config. A red gate stays red: LLM reviewers can't vote it green.
+      </p>
     </div>
 
     <!-- Steps -->

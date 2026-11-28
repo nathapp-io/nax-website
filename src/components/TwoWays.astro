@@ -1,0 +1,51 @@
+---
+const WAYS = [
+  {
+    label: 'nax',
+    title: 'Interactive coding agent',
+    desc: 'A terminal chat session in your repo. Read, edit and run code together, attach files and images, and hand off work to subagents. Guarded mode asks before risky actions.',
+    command: 'nax',
+  },
+  {
+    label: 'nax run',
+    title: 'Spec to pull request',
+    desc: 'One command, no babysitting. nax plans the spec into stories, implements them one by one, runs your gates and reviews every story, then opens a draft PR and waits for CI.',
+    command: 'nax run -f my-feature --plan --from spec.md',
+  },
+];
+---
+
+<section class="py-24 px-6 border-t border-[#eee]">
+  <div class="max-w-[900px] mx-auto">
+    <!-- Header -->
+    <div class="mb-12 reveal">
+      <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase mb-3">Two ways to work</p>
+      <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-black">
+        Pair with it.<br />Or hand it the feature.
+      </h2>
+    </div>
+
+    <!-- Mode cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger">
+      {WAYS.map((way) => (
+        <div class="flex flex-col p-6 rounded-xl border border-[#e5e5e5] bg-[#f9f9f9] hover:border-[#ddd] transition-colors">
+          <p class="font-mono text-[10px] text-[#bbb] tracking-widest uppercase mb-3">{way.label}</p>
+          <h3 class="font-semibold text-[15px] text-black mb-2 tracking-tight">{way.title}</h3>
+          <p class="text-[13px] text-[#999] leading-[1.65] mb-5">{way.desc}</p>
+          <div class="mt-auto flex items-center gap-2 bg-[#fff] border border-[#e5e5e5] rounded-lg px-3 py-2 font-mono text-[12px] overflow-x-auto">
+            <span class="text-[#ccc] select-none">$</span>
+            <span class="text-[#555] whitespace-nowrap">{way.command}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bridge line -->
+    <p class="text-[13px] text-[#999] leading-relaxed mt-6 max-w-[620px] reveal">
+      Start in chat, then let it take over: chat can launch
+      <code class="font-mono text-[12px] text-[#777]">nax plan</code>,
+      <code class="font-mono text-[12px] text-[#777]">nax run</code> and PR reviews as background jobs,
+      and asks you before any billed step.
+    </p>
+  </div>
+</section>
