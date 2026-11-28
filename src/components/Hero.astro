@@ -1,14 +1,14 @@
 ---
-const PIPELINE_STEPS = [
+const RUN_STEPS = [
+  'spec',
   'plan',
-  'acceptance',
-  'route',
-  'execute',
-  'verify',
+  'implement',
+  'gates',
   'review',
-  'escalate',
-  'loop',
-  'regression',
+  'fix',
+  'branch review',
+  'final gates',
+  'PR',
 ];
 ---
 
@@ -29,12 +29,12 @@ const PIPELINE_STEPS = [
     <!-- Badge -->
     <div class="inline-flex items-center gap-2 mb-8 px-3 py-1 rounded-full border border-[#d5d5d5] bg-[#f0f0f0]">
       <span class="w-1.5 h-1.5 rounded-full bg-black opacity-60"></span>
-      <span class="font-mono text-[11px] text-[#999] tracking-widest uppercase">orchestrator · not an agent</span>
+      <span class="font-mono text-[11px] text-[#999] tracking-widest uppercase">coding agent · chat or autonomous</span>
     </div>
 
     <!-- Headline -->
     <h1 class="font-sans font-extrabold text-[52px] leading-[1.1] tracking-[-0.03em] text-black mb-5 sm:text-[64px]">
-      AI Coding Agent<br />Orchestrator
+      The coding agent that<br />finishes the feature.
     </h1>
 
     <!-- Tagline -->
@@ -44,8 +44,10 @@ const PIPELINE_STEPS = [
 
     <!-- Subtext -->
     <p class="text-[17px] text-[#777] leading-[1.7] max-w-[520px] mx-auto mb-10">
-      Give it a spec. It writes tests, implements code, verifies
-      quality, and retries until everything passes.
+      Chat with nax like any coding agent. Or give it a spec and
+      <code class="font-mono text-[15px] text-[#555] whitespace-nowrap">nax run</code> takes the feature all the way
+      to a pull request: it implements each story, runs your gates, reviews its own work, and
+      fixes what the review finds.
     </p>
 
     <!-- CTAs -->
@@ -88,14 +90,15 @@ const PIPELINE_STEPS = [
       </a>
     </div>
 
-    <!-- Pipeline flow -->
+    <!-- nax run flow -->
+    <p class="font-mono text-[10px] text-[#ccc] tracking-widest uppercase mb-2">nax run</p>
     <div class="flex flex-wrap items-center justify-center gap-x-0 gap-y-2 font-mono text-[11px]">
-      {PIPELINE_STEPS.map((step, i) => (
+      {RUN_STEPS.map((step, i) => (
         <div class="flex items-center">
           <span class="px-2 py-0.5 rounded text-[#bbb] hover:text-[#888] transition-colors cursor-default">
             {step}
           </span>
-          {i < PIPELINE_STEPS.length - 1 && (
+          {i < RUN_STEPS.length - 1 && (
             <span class="text-[#ddd] mx-0.5">→</span>
           )}
         </div>

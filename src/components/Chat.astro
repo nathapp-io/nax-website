@@ -1,0 +1,78 @@
+---
+const CHAT_GUIDE = 'https://github.com/nathapp-io/nax/blob/main/docs/guides/chat.md';
+
+const CHAT_FEATURES = [
+  {
+    label: 'GUARDED BY DEFAULT',
+    title: 'You stay in control',
+    desc: 'New sessions start in guarded mode: actions that match your ask rules wait for approval, and so does anything that would run outside the sandbox. Approvals you choose to remember can be revoked later. Switch to full mode with shift+tab when you trust the task.',
+  },
+  {
+    label: 'FILES AND IMAGES',
+    title: 'Show it what you mean',
+    desc: 'Use @ to mention files and send their contents. Attach screenshots and images for the model to see.',
+  },
+  {
+    label: 'SUBAGENTS',
+    title: 'Fan out the work',
+    desc: 'Hand self-contained tasks to subagents and keep the main conversation focused.',
+  },
+  {
+    label: 'BACKGROUND JOBS',
+    title: 'Launch runs from chat',
+    desc: 'Ask chat to plan a feature, run it, or review and fix a PR. Jobs run in the background with live status, and chat proposes chains of billed steps for you to approve first.',
+  },
+  {
+    label: 'WEB AND MCP',
+    title: 'Reach beyond the repo',
+    desc: "Opt-in web search and fetch, plus any Model Context Protocol (MCP) server you configure. Once a session has read the web, chat asks before pushes and unsandboxed commands, so a planted instruction can't act on its own.",
+  },
+  {
+    label: 'ANY MODEL, ANY AGENT',
+    title: 'Switch mid-session',
+    desc: 'Pick the model with /model, or run the session on Claude Code, Codex or Cursor over ACP.',
+  },
+];
+---
+
+<section class="py-24 px-6 border-t border-[#eee]">
+  <div class="max-w-[900px] mx-auto">
+    <!-- Header -->
+    <div class="mb-12 reveal">
+      <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase mb-3">nax chat</p>
+      <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-black">
+        A coding agent in your terminal.
+      </h2>
+      <p class="text-[15px] text-[#999] mt-3 max-w-[480px] leading-relaxed">
+        Run <code class="font-mono text-[14px] text-[#777]">nax</code> in any repo. Sessions are saved, so
+        <code class="font-mono text-[14px] text-[#777]">nax --resume</code> picks up where you left off.
+      </p>
+    </div>
+
+    <!-- Chat features grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#ebebeb] border border-[#ebebeb] rounded-xl overflow-hidden stagger">
+      {CHAT_FEATURES.map((f) => (
+        <div class="bg-[#fff] p-6 hover:bg-[#f5f5f5] transition-colors group">
+          <p class="font-mono text-[10px] text-[#c5c5c5] tracking-widest uppercase mb-3 group-hover:text-[#aaa] transition-colors">
+            {f.label}
+          </p>
+          <h3 class="font-semibold text-[15px] text-black mb-2 tracking-tight">
+            {f.title}
+          </h3>
+          <p class="text-[13px] text-[#999] leading-[1.65]">
+            {f.desc}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <a
+      href={CHAT_GUIDE}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-block mt-6 font-mono text-[12px] text-[#999] hover:text-black transition-colors"
+    >
+      Read the chat guide →
+    </a>
+  </div>
+</section>
