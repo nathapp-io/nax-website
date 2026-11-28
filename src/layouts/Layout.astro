@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = 'nax — AI Coding Agent Orchestrator',
-  description = 'Give it a spec. nax writes tests, implements code, verifies quality, and retries until everything passes.',
+  title = 'nax — the coding agent that finishes the feature',
+  description = 'Chat with nax in your terminal, or give it a spec and nax run takes the feature to a pull request: implement, gate, review, fix, until the branch is ready.',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -41,7 +41,7 @@ const jsonLd = {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="nathapp" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="keywords" content="nax, AI coding agent, orchestrator, TDD, test-driven development, code generation, Claude Code, Codex, Gemini CLI, automation" />
+    <meta name="keywords" content="nax, AI coding agent, terminal coding agent, autonomous coding, spec to pull request, code review, Claude Code, Codex, OpenCode, Gemini CLI, ACP" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -56,7 +56,7 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="nax — AI Coding Agent Orchestrator" />
+    <meta property="og:image:alt" content="nax — the coding agent that finishes the feature" />
     <meta property="og:site_name" content="nax" />
 
     <!-- Twitter Card -->
@@ -64,7 +64,7 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="nax — AI Coding Agent Orchestrator" />
+    <meta name="twitter:image:alt" content="nax — the coding agent that finishes the feature" />
 
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

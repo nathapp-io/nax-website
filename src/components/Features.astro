@@ -1,44 +1,44 @@
 ---
 const FEATURES = [
   {
-    label: 'AGENT-AGNOSTIC',
-    title: 'Works with any agent',
-    desc: 'Claude Code, Codex, Gemini CLI, or any ACP-compatible agent. nax drives them all through the same disciplined loop.',
-  },
-  {
-    label: 'TDD-ENFORCED',
-    title: 'Tests first, always',
-    desc: 'Acceptance tests must be RED before implementation starts. No shortcuts, no skipped steps — the loop enforces it.',
+    label: 'DETERMINISTIC GATES',
+    title: 'Your checks decide',
+    desc: 'Lint, typecheck, scoped tests and the full suite decide pass or fail. LLM review adds findings; it never overrides a red gate.',
   },
   {
     label: 'LOOP UNTIL DONE',
-    title: 'Verify, retry, escalate',
-    desc: 'Failed verify? Retry. Still failing? Escalate to a more powerful model tier. Loop until every test passes.',
+    title: 'Bounded fix rounds',
+    desc: 'Per-story fix rounds, a whole-branch review with its own fixes, and a final gate repair pass, each capped by config, with a cost limit for the run.',
   },
   {
-    label: 'MONOREPO-READY',
-    title: 'Per-package everything',
-    desc: 'Per-package config, per-package test commands, per-story working directories. Full monorepo isolation out of the box.',
+    label: 'TWO LEVELS OF REVIEW',
+    title: 'Story and branch',
+    desc: 'Each story is reviewed against its spec and acceptance criteria, then the whole branch is reviewed once more before anything is published.',
   },
   {
-    label: 'SEMANTIC REVIEW',
-    title: 'LLM-powered quality gates',
-    desc: 'Behavioral review against story acceptance criteria. Catches stubs, placeholders, and out-of-scope changes before they merge.',
+    label: 'ADVISOR',
+    title: 'Decides instead of stalling',
+    desc: 'Implementer questions, unresolved findings and pre-flight conflicts get a ruling, recorded in the run ledger and the PR body for you to audit.',
   },
   {
-    label: 'ADVERSARIAL REVIEW',
-    title: 'Probes edge cases',
-    desc: 'A second LLM pass that attacks the implementation — probing input handling, error paths, and abandoned implementations.',
+    label: 'PULL REQUESTS',
+    title: 'Draft, CI, ready',
+    desc: 'Opens a draft PR, waits for CI, and promotes it when it is ready. nax bot review and nax bot fix review a PR and fix its findings.',
   },
   {
-    label: 'LANGUAGE-AWARE',
-    title: 'Auto-detects your stack',
-    desc: 'Detects Go, Rust, Python, TypeScript from manifest files. Adapts test commands, mocking patterns, and context per language.',
+    label: 'SANDBOXED COMMANDS',
+    title: 'Safe by default',
+    desc: "Agent commands run in an OS sandbox by default, and nax won't run a project's commands until you trust its folder. Approvals are per project and revocable.",
+  },
+  {
+    label: 'ANY STACK, ANY REPO',
+    title: 'Monorepos and languages',
+    desc: 'Detects Go, Rust, Python and TypeScript from manifest files and adapts its commands. Monorepos get per-package config, test commands and working directories.',
   },
   {
     label: 'EXTENSIBLE',
-    title: 'Plugin system',
-    desc: 'Hook into routing, review, reporting, and post-run actions. Drop a plugin into .nax/plugins/ and it is picked up automatically.',
+    title: 'Plugins and hooks',
+    desc: 'Plugins for routing, review, reporting and post-run actions in .nax/plugins/, and lifecycle hooks in .nax/hooks.json for notifications, deploys and CI triggers.',
   },
 ];
 ---
