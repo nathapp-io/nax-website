@@ -15,12 +15,12 @@ const WAYS = [
 ];
 ---
 
-<section class="py-24 px-6 border-t border-[#eee]">
+<section class="py-24 px-6 border-t border-border">
   <div class="max-w-[900px] mx-auto">
     <!-- Header -->
     <div class="mb-12 reveal">
-      <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase mb-3">Two ways to work</p>
-      <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-black">
+      <p class="font-mono text-[11px] text-accent tracking-widest uppercase mb-3">Two ways to work</p>
+      <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-foreground">
         Pair with it.<br />Or hand it the feature.
       </h2>
     </div>
@@ -28,23 +28,23 @@ const WAYS = [
     <!-- Mode cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger">
       {WAYS.map((way) => (
-        <div class="flex flex-col p-6 rounded-xl border border-[#e5e5e5] bg-[#f9f9f9] hover:border-[#ddd] transition-colors">
-          <p class="font-mono text-[10px] text-[#bbb] tracking-widest uppercase mb-3">{way.label}</p>
-          <h3 class="font-semibold text-[15px] text-black mb-2 tracking-tight">{way.title}</h3>
-          <p class="text-[13px] text-[#999] leading-[1.65] mb-5">{way.desc}</p>
-          <div class="mt-auto flex items-center gap-2 bg-[#fff] border border-[#e5e5e5] rounded-lg px-3 py-2 font-mono text-[12px] overflow-x-auto">
-            <span class="text-[#ccc] select-none">$</span>
-            <span class="text-[#555] whitespace-nowrap">{way.command}</span>
+        <div class="flex flex-col p-6 rounded-xl border border-border bg-surface hover:border-border-strong transition-colors">
+          <p class="font-mono text-[11px] text-muted tracking-widest uppercase mb-3">{way.label}</p>
+          <h3 class="font-semibold text-[15px] text-foreground mb-2 tracking-tight">{way.title}</h3>
+          <p class="text-[13px] text-muted leading-[1.65] mb-5">{way.desc}</p>
+          <div class="mt-auto flex items-center gap-2 bg-background border border-border rounded-lg px-3 py-2 font-mono text-[12px] overflow-x-auto">
+            <span class="text-accent select-none" aria-hidden="true">$</span>
+            <span class="text-fg-2 whitespace-nowrap">{way.command}</span>
           </div>
         </div>
       ))}
     </div>
 
     <!-- Bridge line -->
-    <p class="text-[13px] text-[#999] leading-relaxed mt-6 max-w-[620px] reveal">
-      Start in chat, then let it take over: chat can launch
-      <code class="font-mono text-[12px] text-[#777]">nax plan</code>,
-      <code class="font-mono text-[12px] text-[#777]">nax run</code> and PR reviews as background jobs,
+    <p class="text-[13px] text-muted leading-relaxed mt-6 max-w-[620px] reveal">
+      Start in chat, then let it take over: chat can launch{' '}
+      <code class="font-mono text-[12px] text-fg-2">nax plan</code>,{' '}
+      <code class="font-mono text-[12px] text-fg-2">nax run</code> and PR reviews as background jobs,
       and asks you before any billed step.
     </p>
   </div>

@@ -1,25 +1,26 @@
 ---
+import Logo from './Logo.astro';
+
 const NAV_LINKS = [
-  { label: 'Docs', href: 'https://github.com/nathapp-io/nax/tree/main/docs' },
-  { label: 'Chat', href: 'https://github.com/nathapp-io/nax/blob/main/docs/guides/chat.md' },
-  { label: 'Workflow', href: 'https://github.com/nathapp-io/nax/blob/main/docs/guides/workflow-mode.md' },
-  { label: 'GitHub', href: 'https://github.com/nathapp-io/nax' },
+  { label: 'Docs', href: 'https://github.com/nathapp-io/nax/tree/main/docs', compact: true },
+  { label: 'Chat', href: 'https://github.com/nathapp-io/nax/blob/main/docs/guides/chat.md', compact: false },
+  { label: 'Workflow', href: 'https://github.com/nathapp-io/nax/blob/main/docs/guides/workflow-mode.md', compact: false },
+  { label: 'GitHub', href: 'https://github.com/nathapp-io/nax', compact: true },
 ];
 ---
 
 <header
   id="navbar"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-  style="background: transparent;"
+  class="fixed top-0 left-0 right-0 z-50 border-b border-transparent transition-colors duration-300"
 >
   <nav class="max-w-[900px] mx-auto px-6 h-14 flex items-center justify-between">
     <!-- Logo -->
     <a
       href="/"
-      class="hover:opacity-70 transition-opacity flex items-center"
-      aria-label="nax"
+      class="text-foreground hover:opacity-80 transition-opacity duration-200 inline-flex items-center min-h-11"
+      aria-label="nax home"
     >
-      <img src="/logo.svg" alt="nax" class="h-5 w-auto" />
+      <Logo class="h-6 w-auto" />
     </a>
 
     <!-- Links -->
@@ -29,7 +30,7 @@ const NAV_LINKS = [
           href={link.href}
           target={link.href.startsWith('http') ? '_blank' : undefined}
           rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-          class="text-[13px] text-[#777] hover:text-black transition-colors font-medium"
+          class={`${link.compact ? 'inline-flex' : 'hidden sm:inline-flex'} items-center min-h-11 text-[13px] text-fg-2 hover:text-foreground transition-colors duration-200 font-medium`}
         >
           {link.label}
         </a>
@@ -39,9 +40,9 @@ const NAV_LINKS = [
         href="https://www.npmjs.com/package/@nathapp/nax"
         target="_blank"
         rel="noopener noreferrer"
-        class="font-mono text-[11px] px-2.5 py-1 rounded border border-[#d5d5d5] text-[#999] hover:border-[#bbb] hover:text-[#555] transition-all"
+        class="group inline-flex items-center min-h-11"
       >
-        npm
+        <span class="font-mono text-[12px] px-2.5 py-1 rounded border border-border-strong text-fg-2 group-hover:border-accent/60 group-hover:text-accent transition-colors duration-200">npm</span>
       </a>
     </div>
   </nav>
@@ -49,16 +50,12 @@ const NAV_LINKS = [
 
 <script>
   const navbar = document.getElementById('navbar');
+  const SCROLL_THRESHOLD = 20;
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      navbar!.style.background = 'rgba(255, 255, 255, 0.85)';
-      navbar!.style.backdropFilter = 'blur(12px)';
-      navbar!.style.borderBottom = '1px solid #e5e5e5';
-    } else {
-      navbar!.style.background = 'transparent';
-      navbar!.style.backdropFilter = 'none';
-      navbar!.style.borderBottom = 'none';
-    }
-  }, { passive: true });
+  const syncNavbar = () => {
+    navbar?.classList.toggle('is-scrolled', window.scrollY > SCROLL_THRESHOLD);
+  };
+
+  window.addEventListener('scroll', syncNavbar, { passive: true });
+  syncNavbar();
 </script>
