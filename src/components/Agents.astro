@@ -1,27 +1,39 @@
 ---
 const AGENTS = [
   {
-    name: 'Claude Code',
-    badge: 'ACP · CLI',
-    desc: 'Full ACP support with multi-turn continuity, token-cost tracking, and structured JSON-RPC. Recommended.',
+    name: 'nax native',
+    badge: 'built-in · default',
+    desc: 'Runs in-process with no extra binary. Log in once with nax auth login <provider>. Supports MCP servers, the OS sandbox and the Git output compressor.',
     recommended: true,
   },
   {
-    name: 'Codex / OpenCode',
-    badge: 'CLI',
-    desc: 'OpenAI Codex CLI adapter. Pass --agent opencode to activate.',
+    name: 'Claude Code',
+    badge: 'ACP',
+    desc: 'Via claude-agent-acp. Set agent.default: "claude".',
+    recommended: false,
+  },
+  {
+    name: 'Codex',
+    badge: 'ACP',
+    desc: 'Via codex-acp. Set agent.default: "codex".',
+    recommended: false,
+  },
+  {
+    name: 'OpenCode',
+    badge: 'ACP',
+    desc: 'Via opencode acp. Set agent.default: "opencode".',
     recommended: false,
   },
   {
     name: 'Gemini CLI',
-    badge: 'CLI',
-    desc: "Google's Gemini CLI adapter. Pass --agent gemini to activate.",
+    badge: 'ACP',
+    desc: 'Via gemini --acp. Set agent.default: "gemini".',
     recommended: false,
   },
   {
-    name: 'Any ACP agent',
+    name: 'Pi Coding Agent',
     badge: 'ACP',
-    desc: 'Any agent implementing the Agent Client Protocol connects via acpx. Structured sessions, cost alignment, multi-session continuity.',
+    desc: 'Via pi-acp. Set agent.default: "pi".',
     recommended: false,
   },
 ];
@@ -33,15 +45,15 @@ const AGENTS = [
     <div class="mb-12 reveal">
       <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase mb-3">Agents</p>
       <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-black">
-        Bring your own agent.
+        Built-in agent. Or bring your own.
       </h2>
       <p class="text-[15px] text-[#999] mt-3 max-w-[440px] leading-relaxed">
-        nax doesn't care which model you use. Swap agents without touching your workflow.
+        nax ships its own native coding agent. Prefer another one? nax run drives it over ACP through the same loop.
       </p>
     </div>
 
     <!-- Agent cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 stagger">
       {AGENTS.map((agent) => (
         <div class={`relative p-5 rounded-xl border transition-colors ${agent.recommended ? 'border-[#d5d5d5] bg-[#f5f5f5]' : 'border-[#e5e5e5] bg-[#f9f9f9] hover:border-[#ddd]'}`}>
           {agent.recommended && (
@@ -59,5 +71,9 @@ const AGENTS = [
         </div>
       ))}
     </div>
+
+    <p class="text-[12px] text-[#bbb] mt-6 leading-relaxed">
+      ACP agents bring their own tools, so nax's sandbox, MCP and command settings apply to the native agent only.
+    </p>
   </div>
 </section>
