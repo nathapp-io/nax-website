@@ -1,4 +1,6 @@
 ---
+import Logo from './Logo.astro';
+
 const LINKS = [
   {
     group: 'Project',
@@ -22,13 +24,13 @@ const LINKS = [
 ];
 ---
 
-<footer class="border-t border-[#eee] py-16 px-6">
+<footer class="border-t border-border py-16 px-6">
   <div class="max-w-[900px] mx-auto">
     <div class="flex flex-col sm:flex-row justify-between gap-10">
       <!-- Brand -->
       <div>
-        <p class="font-mono font-semibold text-[15px] text-black mb-2">nax</p>
-        <p class="text-[13px] text-[#bbb] max-w-[220px] leading-relaxed">
+        <a href="/" class="inline-flex items-center min-h-11 mb-1 text-foreground hover:opacity-80 transition-opacity duration-200" aria-label="nax home"><Logo class="h-6 w-auto" /></a>
+        <p class="text-[13px] text-muted max-w-[220px] leading-relaxed">
           AI coding agent.<br />MIT License.
         </p>
       </div>
@@ -37,7 +39,7 @@ const LINKS = [
       <div class="flex gap-12">
         {LINKS.map((group) => (
           <div>
-            <p class="font-mono text-[10px] text-[#ccc] tracking-widest uppercase mb-4">{group.group}</p>
+            <p class="font-mono text-[11px] text-muted tracking-widest uppercase mb-4">{group.group}</p>
             <ul class="flex flex-col gap-2.5">
               {group.items.map((item) => (
                 <li>
@@ -45,7 +47,7 @@ const LINKS = [
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-[13px] text-[#aaa] hover:text-[#555] transition-colors"
+                    class="text-[13px] text-muted hover:text-foreground transition-colors"
                   >
                     {item.label}
                   </a>
@@ -58,8 +60,8 @@ const LINKS = [
     </div>
 
     <!-- Bottom bar -->
-    <div class="mt-12 pt-6 border-t border-[#f0f0f0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-      <p class="font-mono text-[11px] text-[#ccc]">
+    <div class="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <p class="font-mono text-[11px] text-muted">
         &copy; {new Date().getFullYear()} nathapp. MIT License.
       </p>
      </div>

@@ -10,65 +10,75 @@ nax init                       # create .nax/
 nax features create my-feature # scaffold it
 # spec to draft PR:
 nax run -f my-feature --plan --from spec.md`;
+
+/** Each quick-start line split into its command and its trailing `#` comment, for highlighting. */
+const QUICKSTART_LINES = QUICKSTART.split('\n').map((line) => {
+  const hash = line.indexOf('#');
+  return hash === -1
+    ? { command: line, comment: '' }
+    : { command: line.slice(0, hash), comment: line.slice(hash) };
+});
 ---
 
-<section class="py-24 px-6 border-t border-[#eee]">
+<section class="py-24 px-6 border-t border-border">
   <div class="max-w-[900px] mx-auto">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-12 items-start">
       <!-- Left: Install -->
       <div class="reveal">
         <div class="flex items-center gap-3 mb-4">
-          <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase">Install</p>
+          <p class="font-mono text-[11px] text-accent tracking-widest uppercase">Install</p>
           <a
             id="nax-version-badge"
             href="https://github.com/nathapp-io/nax/releases"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden font-mono text-[10px] text-[#aaa] bg-[#f5f5f5] border border-[#e5e5e5] px-2 py-0.5 rounded hover:border-[#ccc] transition-colors"
+            class="hidden font-mono text-[11px] text-muted bg-surface border border-border px-2 py-0.5 rounded hover:border-accent/50 transition-colors"
           ></a>
         </div>
-        <p class="text-[15px] text-[#999] mb-6 leading-relaxed">
+        <p class="text-[15px] text-muted mb-6 leading-relaxed">
           Requires the Bun runtime (nax runs on Bun even when installed with npm).<br />Git must be initialized in your project.
         </p>
 
         <!-- npm -->
         <div class="mb-3">
-          <p class="font-mono text-[10px] text-[#ccc] uppercase tracking-widest mb-2">npm</p>
-          <div class="flex items-center gap-2 px-4 py-3 rounded-lg bg-[#f5f5f5] border border-[#e5e5e5]">
-            <span class="font-mono text-[13px] text-[#888]">$</span>
-            <span class="font-mono text-[13px] text-[#444]">npm install -g @nathapp/nax</span>
+          <p class="font-mono text-[11px] text-muted uppercase tracking-widest mb-2">npm</p>
+          <div class="flex items-center gap-2 px-4 py-3 rounded-lg bg-surface border border-border">
+            <span class="font-mono text-[13px] text-accent" aria-hidden="true">$</span>
+            <span class="font-mono text-[13px] text-fg-2">npm install -g @nathapp/nax</span>
           </div>
         </div>
 
         <!-- bun -->
         <div>
-          <p class="font-mono text-[10px] text-[#ccc] uppercase tracking-widest mb-2">bun</p>
-          <div class="flex items-center gap-2 px-4 py-3 rounded-lg bg-[#f5f5f5] border border-[#e5e5e5]">
-            <span class="font-mono text-[13px] text-[#888]">$</span>
-            <span class="font-mono text-[13px] text-[#444]">bun install -g @nathapp/nax</span>
+          <p class="font-mono text-[11px] text-muted uppercase tracking-widest mb-2">bun</p>
+          <div class="flex items-center gap-2 px-4 py-3 rounded-lg bg-surface border border-border">
+            <span class="font-mono text-[13px] text-accent" aria-hidden="true">$</span>
+            <span class="font-mono text-[13px] text-fg-2">bun install -g @nathapp/nax</span>
           </div>
         </div>
       </div>
 
       <!-- Right: Quick start -->
       <div class="reveal">
-        <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase mb-4">Quick start</p>
-        <div class="rounded-lg bg-[#f5f5f5] border border-[#e5e5e5] overflow-hidden">
+        <p class="font-mono text-[11px] text-accent tracking-widest uppercase mb-4">Quick start</p>
+        <div class="rounded-lg bg-surface border border-border overflow-hidden">
           <!-- Terminal header -->
-          <div class="flex items-center gap-1.5 px-4 py-2.5 border-b border-[#ebebeb]">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ddd]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ddd]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ddd]"></span>
+          <div class="flex items-center gap-1.5 px-4 py-2.5 border-b border-border">
+            <span class="w-2.5 h-2.5 rounded-full bg-border-strong"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-border-strong"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-border-strong"></span>
           </div>
           <!-- Code -->
-          <pre class="px-5 py-4 font-mono text-[12px] leading-[1.8] text-[#444] overflow-x-auto whitespace-pre"><code>{QUICKSTART}</code></pre>
+          <pre class="px-5 py-4 font-mono text-[12px] leading-[1.8] text-fg-2 overflow-x-auto whitespace-pre"><code>{QUICKSTART_LINES.map(({ command, comment }) => (
+            <span class="block min-h-[1.8em]"><span class="text-foreground">{command}</span><span class="text-muted">{comment}</span></span>
+          ))}</code></pre>
         </div>
 
-        <p class="mt-4 text-[12px] text-[#bbb] leading-relaxed">
+        <p class="mt-4 text-[12px] text-muted leading-relaxed">
           Want to review the plan first? Run{' '}
-          <code class="font-mono text-[11px] text-[#aaa] bg-[#f0f0f0] border border-[#e5e5e5] px-1.5 py-0.5 rounded">nax plan -f my-feature --from spec.md</code>,
-          check <code class="font-mono text-[11px] text-[#aaa] bg-[#f0f0f0] border border-[#e5e5e5] px-1.5 py-0.5 rounded">prd.json</code>, then
-          <code class="font-mono text-[11px] text-[#aaa] bg-[#f0f0f0] border border-[#e5e5e5] px-1.5 py-0.5 rounded">nax run -f my-feature</code>.
+          <code class="font-mono text-[11px] text-muted bg-elevated border border-border px-1.5 py-0.5 rounded">nax plan -f my-feature --from spec.md</code>,
+          check <code class="font-mono text-[11px] text-muted bg-elevated border border-border px-1.5 py-0.5 rounded">prd.json</code>, then{' '}
+          <code class="font-mono text-[11px] text-muted bg-elevated border border-border px-1.5 py-0.5 rounded">nax run -f my-feature</code>.
         </p>
       </div>
     </div>
