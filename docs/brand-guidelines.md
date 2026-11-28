@@ -161,4 +161,5 @@ words, real commands, exact numbers. It never hypes.
   emoji as icons.
 - **Backgrounds:** dark, with at most a faint grid and a soft green glow behind the hero.
 - **Screenshots:** real terminal output from nax on the dark theme; never mocked-up results.
-- **Social image:** `public/og.svg`, the logo, tagline and sign-off on the dark grid.
+- **Social image:** `public/og.png` (1200 x 630), rendered from `public/og.svg`: the logo, tagline and
+  sign-off on the dark grid. Edit the SVG, then re-export the PNG with JetBrains Mono loaded.
