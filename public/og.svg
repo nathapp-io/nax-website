@@ -1,38 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
   <rect width="1200" height="630" fill="#020617"/>
-  <!-- subtle grid -->
   <defs>
     <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
       <path d="M60 0H0V60" fill="none" stroke="#94a3b8" stroke-width="0.5" opacity="0.08"/>
     </pattern>
+    <radialGradient id="glow" cx="0.3" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#22c55e" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#grid)"/>
-
-  <!-- C-bracket -->
-  <path d="M120,240 L60,240 L60,390 L120,390"
-    stroke="#f8fafc" stroke-width="12"
-    stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- > chevron -->
-  <path d="M145,258 L190,315 L145,372"
-    stroke="#22c55e" stroke-width="12"
-    stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- nax wordmark -->
-  <text x="220" y="345"
-    dominant-baseline="central"
-    font-family="'Courier New', monospace"
-    font-size="120" font-weight="700"
-    fill="#f8fafc" letter-spacing="-4">nax</text>
-
-  <!-- tagline -->
-  <text x="60" y="470"
-    font-family="'Courier New', monospace"
-    font-size="24" fill="#94a3b8" letter-spacing="0">
-    The coding agent that finishes the feature — loops until done.
-  </text>
-
-  <!-- domain -->
-  <text x="60" y="570"
-    font-family="'Courier New', monospace"
-    font-size="20" fill="#64748b">www.nathapp.io</text>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g transform="translate(80 170) scale(4.6875)"><rect x="2" y="2" width="28" height="28" rx="7" stroke="#f8fafc" stroke-width="2.2" fill="none"/><path d="M8.5 11 L13.5 16 L8.5 21" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16.5 17.5 L19.5 20.5 L24.5 12.5" stroke="#22c55e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+  <g transform="translate(274 286.25)"><path d="M9.9 0.0V-82.5H31.65V-67.5Q33.449999999999996 -75.0 39.375 -79.5Q45.3 -84.0 53.85 -84.0Q65.85 -84.0 73.125 -75.6Q80.39999999999999 -67.2 80.39999999999999 -53.25V0.0H57.9V-51.0Q57.9 -57.449999999999996 54.525 -60.974999999999994Q51.15 -64.5 45.15 -64.5Q39.15 -64.5 35.775 -60.974999999999994Q32.4 -57.449999999999996 32.4 -51.0V0.0Z M116.85 1.5Q104.55 1.5 97.35 -5.625Q90.15 -12.75 90.15 -24.3Q90.15 -36.75 99.0 -43.95Q107.85 -51.15 123.9 -51.15H140.1V-56.4Q140.1 -61.05 136.875 -63.675Q133.65 -66.3 127.65 -66.3Q121.94999999999999 -66.3 118.57499999999999 -64.05Q115.19999999999999 -61.8 114.9 -57.449999999999996H93.6Q94.05 -69.6 103.19999999999999 -76.8Q112.35 -84.0 127.94999999999999 -84.0Q144.3 -84.0 153.45 -76.5Q162.6 -69.0 162.6 -55.5V0.0H140.85V-14.25Q139.35 -6.8999999999999995 132.975 -2.6999999999999997Q126.6 1.5 116.85 1.5ZM124.8 -16.5Q131.85 -16.5 135.975 -20.025Q140.1 -23.55 140.1 -29.25V-37.65H124.35Q118.35 -37.65 115.125 -34.724999999999994Q111.9 -31.799999999999997 111.9 -27.15Q111.9 -22.5 115.275 -19.5Q118.65 -16.5 124.8 -16.5Z M168.9 0.0 197.4 -42.75 170.85 -82.5H195.9L206.1 -66.0Q207.3 -64.05 208.35000000000002 -61.65Q209.4 -59.25 210.0 -57.75Q210.6 -59.25 211.64999999999998 -61.65Q212.7 -64.05 213.9 -66.0L224.1 -82.5H249.14999999999998L222.75 -42.75L251.1 0.0H226.05L214.05 -19.5Q212.85 -21.599999999999998 211.725 -23.924999999999997Q210.6 -26.25 210.0 -27.75Q209.4 -26.25 208.35000000000002 -23.924999999999997Q207.3 -21.599999999999998 206.1 -19.5L193.95 0.0Z" fill="#f8fafc"/></g>
+  <text x="80" y="440" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="30" fill="#cbd5e1">The coding agent that finishes the feature.</text>
+  <text x="80" y="486" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="24" fill="#22c55e">— loops until done.</text>
+  <text x="80" y="570" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="20" fill="#64748b">www.nathapp.io</text>
 </svg>

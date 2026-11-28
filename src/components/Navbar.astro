@@ -1,4 +1,6 @@
 ---
+import Logo from './Logo.astro';
+
 const NAV_LINKS = [
   { label: 'Docs', href: 'https://github.com/nathapp-io/nax/tree/main/docs', compact: true },
   { label: 'Chat', href: 'https://github.com/nathapp-io/nax/blob/main/docs/guides/chat.md', compact: false },
@@ -15,14 +17,10 @@ const NAV_LINKS = [
     <!-- Logo -->
     <a
       href="/"
-      class="text-foreground hover:text-accent transition-colors duration-200 inline-flex items-center min-h-11"
+      class="text-foreground hover:opacity-80 transition-opacity duration-200 inline-flex items-center min-h-11"
       aria-label="nax home"
     >
-      <svg viewBox="0 0 64 22" fill="none" class="h-5 w-auto" aria-hidden="true">
-        <path d="M12,3 L3,3 L3,19 L12,19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M15,5 L20,11 L15,17" stroke="var(--color-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="25" y="11" dominant-baseline="central" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', monospace" font-size="14" font-weight="700" fill="currentColor" letter-spacing="-0.5">nax</text>
-      </svg>
+      <Logo class="h-6 w-auto" />
     </a>
 
     <!-- Links -->
