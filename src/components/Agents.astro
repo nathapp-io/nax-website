@@ -39,15 +39,15 @@ const AGENTS = [
 ];
 ---
 
-<section class="py-24 px-6 border-t border-[#eee]">
+<section class="py-24 px-6 border-t border-border">
   <div class="max-w-[900px] mx-auto">
     <!-- Header -->
     <div class="mb-12 reveal">
-      <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase mb-3">Agents</p>
-      <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-black">
+      <p class="font-mono text-[11px] text-accent tracking-widest uppercase mb-3">Agents</p>
+      <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-foreground">
         Built-in agent. Or bring your own.
       </h2>
-      <p class="text-[15px] text-[#999] mt-3 max-w-[440px] leading-relaxed">
+      <p class="text-[15px] text-muted mt-3 max-w-[440px] leading-relaxed">
         nax ships its own native coding agent. Prefer another one? nax run drives it over ACP through the same loop.
       </p>
     </div>
@@ -55,24 +55,24 @@ const AGENTS = [
     <!-- Agent cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 stagger">
       {AGENTS.map((agent) => (
-        <div class={`relative p-5 rounded-xl border transition-colors ${agent.recommended ? 'border-[#d5d5d5] bg-[#f5f5f5]' : 'border-[#e5e5e5] bg-[#f9f9f9] hover:border-[#ddd]'}`}>
+        <div class={`relative p-5 rounded-xl border transition-colors ${agent.recommended ? 'border-accent/40 bg-accent/5' : 'border-border bg-surface hover:border-border-strong'}`}>
           {agent.recommended && (
             <div class="absolute top-3 right-3">
-              <span class="font-mono text-[10px] text-[#bbb] border border-[#ddd] rounded px-1.5 py-0.5">recommended</span>
+              <span class="font-mono text-[11px] text-accent border border-accent/40 rounded px-1.5 py-0.5">recommended</span>
             </div>
           )}
           <div class="flex items-start gap-3 mb-3">
             <div>
-              <h3 class="font-semibold text-[14px] text-black tracking-tight">{agent.name}</h3>
-              <span class="font-mono text-[10px] text-[#bbb]">{agent.badge}</span>
+              <h3 class="font-semibold text-[14px] text-foreground tracking-tight">{agent.name}</h3>
+              <span class="font-mono text-[11px] text-muted">{agent.badge}</span>
             </div>
           </div>
-          <p class="text-[13px] text-[#999] leading-[1.6]">{agent.desc}</p>
+          <p class="text-[13px] text-muted leading-[1.6]">{agent.desc}</p>
         </div>
       ))}
     </div>
 
-    <p class="text-[12px] text-[#bbb] mt-6 leading-relaxed">
+    <p class="text-[12px] text-muted mt-6 leading-relaxed">
       ACP agents bring their own tools, so nax's sandbox, MCP and command settings apply to the native agent only.
     </p>
   </div>

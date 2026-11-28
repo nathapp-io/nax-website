@@ -35,31 +35,31 @@ const CHAT_FEATURES = [
 ];
 ---
 
-<section class="py-24 px-6 border-t border-[#eee]">
+<section class="py-24 px-6 border-t border-border">
   <div class="max-w-[900px] mx-auto">
     <!-- Header -->
     <div class="mb-12 reveal">
-      <p class="font-mono text-[11px] text-[#bbb] tracking-widest uppercase mb-3">nax chat</p>
-      <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-black">
+      <p class="font-mono text-[11px] text-accent tracking-widest uppercase mb-3">nax chat</p>
+      <h2 class="font-sans font-bold text-[32px] leading-tight tracking-[-0.02em] text-foreground">
         A coding agent in your terminal.
       </h2>
-      <p class="text-[15px] text-[#999] mt-3 max-w-[480px] leading-relaxed">
-        Run <code class="font-mono text-[14px] text-[#777]">nax</code> in any repo. Sessions are saved, so
-        <code class="font-mono text-[14px] text-[#777]">nax --resume</code> picks up where you left off.
+      <p class="text-[15px] text-muted mt-3 max-w-[480px] leading-relaxed">
+        Run <code class="font-mono text-[14px] text-fg-2">nax</code> in any repo. Sessions are saved, so
+        <code class="font-mono text-[14px] text-fg-2">nax --resume</code> picks up where you left off.
       </p>
     </div>
 
     <!-- Chat features grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#ebebeb] border border-[#ebebeb] rounded-xl overflow-hidden stagger">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-xl overflow-hidden stagger">
       {CHAT_FEATURES.map((f) => (
-        <div class="bg-[#fff] p-6 hover:bg-[#f5f5f5] transition-colors group">
-          <p class="font-mono text-[10px] text-[#c5c5c5] tracking-widest uppercase mb-3 group-hover:text-[#aaa] transition-colors">
+        <div class="bg-background p-6 hover:bg-surface transition-colors group">
+          <p class="font-mono text-[11px] text-muted tracking-widest uppercase mb-3 group-hover:text-accent transition-colors">
             {f.label}
           </p>
-          <h3 class="font-semibold text-[15px] text-black mb-2 tracking-tight">
+          <h3 class="font-semibold text-[15px] text-foreground mb-2 tracking-tight">
             {f.title}
           </h3>
-          <p class="text-[13px] text-[#999] leading-[1.65]">
+          <p class="text-[13px] text-muted leading-[1.65]">
             {f.desc}
           </p>
         </div>
@@ -70,7 +70,7 @@ const CHAT_FEATURES = [
       href={CHAT_GUIDE}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-block mt-6 font-mono text-[12px] text-[#999] hover:text-black transition-colors"
+      class="inline-flex items-center min-h-11 mt-4 font-mono text-[13px] text-accent hover:underline underline-offset-4 transition-colors"
     >
       Read the chat guide →
     </a>
